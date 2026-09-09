@@ -66,6 +66,7 @@ Quick reference for AI agents to discover tool capabilities and integration meth
 | github | Developer Intent | ✓ | - | [✓](clis/github-prospects.js) | ✓ | [github.md](integrations/github.md) |
 | firecrawl | Site Scraping | ✓ | ✓ | - | ✓ | [firecrawl.md](integrations/firecrawl.md) |
 | browserbase | Site Scraping | ✓ | ✓ | - | ✓ | [browserbase.md](integrations/browserbase.md) |
+| apify | Web Scraping (Actor Marketplace) | ✓ | ✓ | [✓](clis/apify.js) | ✓ | [apify.md](integrations/apify.md) |
 | lemlist | Email Outreach | ✓ | - | [✓](clis/lemlist.js) | - | [lemlist.md](integrations/lemlist.md) |
 | instantly | Email Outreach | ✓ | - | [✓](clis/instantly.js) | - | [instantly.md](integrations/instantly.md) |
 | google-ads | Ads | ✓ | ✓ | [✓](clis/google-ads.js) | ✓ | [google-ads.md](integrations/google-ads.md) |
@@ -348,6 +349,16 @@ Programmatic page extraction for **individual public business sites** — not fo
 
 **Agent recommendation**: Default to Firecrawl for static-ish pages and structured extraction. Use Browserbase when the site requires JS rendering, form interaction, cookie consent, or auth — and when you want session recordings for debugging. **For both: discovery happens on platforms (manual browser); extraction happens on the prospect's own website URL.** Don't point either tool at LinkedIn, Google Maps, Yelp, or similar.
 
+### Web Scraping — Actor Marketplace
+
+Pre-built cloud scrapers ("Actors") for the **platforms that host prospects and competitors** — marketplaces, storefronts, maps, and social networks. The complement to single-target site scraping above.
+
+| Tool | Best For | Notes |
+|------|----------|-------|
+| **apify** | Marketplace/social scraping via pre-built Actors | 5,000+ Actors; no custom scraper code |
+
+**Agent recommendation**: Use Apify when the target is a platform (Shopify storefronts, Amazon, Google Maps, Instagram/TikTok, etc.) rather than a single business's own site — check the Store for an existing Actor before building anything custom. Pair with Firecrawl/Browserbase for the prospect's own site once you've identified them via Apify.
+
 ### Reviews
 
 Review management and social proof platforms.
@@ -542,6 +553,7 @@ These tools have Model Context Protocol servers available, enabling direct agent
 - **crossbeam** - Partner ecosystem data
 - **introw** - Partner relationship management
 - **exa** - AI-powered web search for LLMs and agents
+- **apify** - Run scraping Actors and fetch results (competitor/marketplace data extraction)
 
 To use MCP tools, ensure the appropriate MCP server is configured in your environment.
 
@@ -588,3 +600,7 @@ Use Cogny when you only need marketing channels and want to avoid running your o
 ### Running paid ads
 1. Read [google-ads.md](integrations/google-ads.md) for search campaigns
 2. Read [meta-ads.md](integrations/meta-ads.md) for social campaigns
+
+### Scraping competitor e-commerce/marketplace data
+1. Read [apify.md](integrations/apify.md) — search the Actor Store for an existing scraper (Shopify, Amazon, Google Maps, social) before building custom
+2. Read [firecrawl.md](integrations/firecrawl.md) once you have a specific competitor site to extract from directly
